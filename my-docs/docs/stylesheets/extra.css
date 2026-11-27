@@ -1,0 +1,48 @@
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #3152a3;
+  --md-primary-fg-color--light: #5874bd;
+  --md-primary-fg-color--dark: #203a7d;
+  --md-accent-fg-color: #087f8c;
+  --md-typeset-a-color: #3152a3;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #202b46;
+  --md-primary-fg-color--light: #34466d;
+  --md-primary-fg-color--dark: #151d32;
+  --md-accent-fg-color: #68d5c8;
+  --md-typeset-a-color: #a4bcff;
+}
+
+.md-header {
+  background: linear-gradient(
+    110deg,
+    var(--md-primary-fg-color--dark),
+    var(--md-primary-fg-color)
+  );
+}
+
+.md-typeset h1 {
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.md-typeset h2,
+.md-typeset h3 {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset pre > code {
+  border-radius: 0.55rem;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 0.55rem;
+}
+
+.md-nav__link {
+  border-radius: 0.3rem;
+}
