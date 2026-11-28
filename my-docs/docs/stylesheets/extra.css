@@ -1,18 +1,19 @@
-:root,
-[data-md-color-scheme="default"] {
-  --md-primary-fg-color: #3152a3;
-  --md-primary-fg-color--light: #5874bd;
-  --md-primary-fg-color--dark: #203a7d;
-  --md-accent-fg-color: #087f8c;
-  --md-typeset-a-color: #3152a3;
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #12151b;
+  --md-primary-fg-color--light: #272d38;
+  --md-primary-fg-color--dark: #0b0d12;
+  --md-accent-fg-color: #7de0ce;
+  --md-typeset-a-color: #7de0ce;
+  --md-code-bg-color: #1b2028;
 }
 
-[data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #202b46;
-  --md-primary-fg-color--light: #34466d;
-  --md-primary-fg-color--dark: #151d32;
-  --md-accent-fg-color: #68d5c8;
-  --md-typeset-a-color: #a4bcff;
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #273d73;
+  --md-primary-fg-color--light: #405b9b;
+  --md-primary-fg-color--dark: #1a2c57;
+  --md-accent-fg-color: #087f8c;
+  --md-typeset-a-color: #3152a3;
+  --md-code-bg-color: #edf0f5;
 }
 
 .md-header {
@@ -23,26 +24,63 @@
   );
 }
 
-.md-typeset h1 {
-  font-weight: 750;
-  letter-spacing: -0.035em;
+.md-grid {
+  max-width: 76rem;
 }
 
+.md-header__topic {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.md-typeset {
+  font-size: 0.86rem;
+  line-height: 1.8;
+}
+
+.md-typeset h1,
 .md-typeset h2,
-.md-typeset h3 {
-  font-weight: 650;
-  letter-spacing: -0.02em;
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-family: "Fira Mono", "SFMono-Regular", Consolas, monospace;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
 }
 
-.md-typeset pre > code {
-  border-radius: 0.55rem;
+.md-typeset pre > code,
+.md-typeset code {
+  border-radius: 0.3rem;
 }
 
-.md-typeset .admonition,
-.md-typeset details {
-  border-radius: 0.55rem;
+.md-typeset pre {
+  border: 1px solid rgba(127, 127, 127, 0.2);
+  border-radius: 0.45rem;
+}
+
+.md-typeset blockquote {
+  border-left-color: var(--md-accent-fg-color);
 }
 
 .md-nav__link {
-  border-radius: 0.3rem;
+  border-radius: 0.25rem;
+}
+
+.md-sidebar--primary .md-nav__item--nested > .md-nav > .md-nav__list {
+  margin-left: 0.55rem;
+  padding-left: 0.65rem;
+  border-left: 1px solid rgba(127, 127, 127, 0.35);
+}
+
+.md-nav__link:focus,
+.md-nav__link:hover,
+.md-nav__link--active {
+  color: var(--md-accent-fg-color) !important;
+}
+
+.md-nav__link--active {
+  font-weight: 700;
 }

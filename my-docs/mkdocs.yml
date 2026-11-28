@@ -2,31 +2,29 @@ site_name: Docfluence
 site_description: Documentation for the Docfluence static site and its MkDocs workflow.
 theme:
   name: material
+  font:
+    text: Fira Mono
+    code: Fira Mono
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
+    - scheme: slate
       primary: custom
       accent: custom
       toggle:
         icon: material/brightness-7
-        name: Switch to dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
+        name: Switch to light mode
+    - scheme: default
       primary: custom
       accent: custom
       toggle:
         icon: material/brightness-4
-        name: Switch to light mode
+        name: Switch to dark mode
   icon:
     logo: material/book-open-page-variant
   features:
     - content.code.copy
     - navigation.footer
-    - navigation.path
     - navigation.sections
     - navigation.top
-    - navigation.tabs
-    - navigation.tabs.sticky
     - search.highlight
     - search.suggest
     - toc.follow
@@ -34,12 +32,18 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
+markdown_extensions:
+  - admonition
+  - pymdownx.superfences
+
 nav:
   - Home: index.md
   - Guide:
       - Getting started: getting-started.md
       - Writing documentation: writing-docs.md
       - MkDocs configuration: configuration.md
+  - Pentesting:
+      - Wi-Fi security assessment: security/wifi-assessment.md
   - Deployment: deploy.md
 
 validation:
@@ -48,3 +52,6 @@ validation:
   links:
     not_found: warn
     anchors: warn
+
+extra:
+  generator: false

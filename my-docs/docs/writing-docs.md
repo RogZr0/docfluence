@@ -15,13 +15,13 @@ The official MkDocs guide has more detail on
 3. Add it to the `nav` list in `my-docs/mkdocs.yml`. Navigation paths are
    relative to the docs directory:
 
-   ```yaml
-   nav:
-     - Home: index.md
-     - Guide:
-         - Getting started: getting-started.md
-         - Commands: guides/commands.md
-   ```
+    ```yaml
+    nav:
+      - Home: index.md
+      - Guide:
+          - Getting started: getting-started.md
+          - Commands: guides/commands.md
+    ```
 
 4. Preview the page with
    `uv run --no-sync mkdocs serve --config-file my-docs/mkdocs.yml`.
@@ -35,15 +35,11 @@ the pages you want readers to discover.
 Use relative links to the Markdown source files. MkDocs converts them to links
 that work in the built site:
 
-```markdown
-Read the [getting started guide](../getting-started.md).
-```
+Read the [getting started guide](getting-started.md).
 
 For external references, use the full URL:
 
-```markdown
 See the [MkDocs User Guide](https://www.mkdocs.org/user-guide/).
-```
 
 ## Keep pages readable
 

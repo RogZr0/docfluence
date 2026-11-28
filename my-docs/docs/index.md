@@ -1,8 +1,7 @@
-# Docfluence
-
 Docfluence is a static documentation site. Its pages are written in Markdown,
-built with [MkDocs](https://www.mkdocs.org/) and the Material theme, and served
-as static files by Firebase Hosting.
+built with [MkDocs](https://www.mkdocs.org/) and
+[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), and
+served as static files by Firebase Hosting.
 
 ## How the site is built
 

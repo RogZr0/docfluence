@@ -9,7 +9,7 @@ For MkDocs' general introduction, see its
 - Python 3.11 or later
 - [uv](https://docs.astral.sh/uv/)
 
-The project dependencies include MkDocs and the Material theme. Firebase CLI
+The project dependencies include MkDocs and Material for MkDocs. Firebase CLI
 is only needed when you are ready to deploy.
 
 ## Install dependencies

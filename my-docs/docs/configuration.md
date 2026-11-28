@@ -13,11 +13,12 @@ purpose evolves.
 
 ## Theme
 
-This site uses the third-party
-[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) theme with
-its dark `slate` palette. The configured theme features make navigation easier
-to scan and add search suggestions, highlighted results, and copy buttons for
-code blocks.
+This site uses [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)
+with Slate as the default dark palette. Material provides site navigation in
+the left sidebar, the current page's table of contents on the right, and a
+built-in top-bar control for switching between dark and light palettes. The
+stylesheet in `my-docs/docs/stylesheets/extra.css` gives the site a
+monospaced, editorial look inspired by the previous theme.
 
 ## Navigation
 
