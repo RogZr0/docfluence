@@ -22,8 +22,9 @@ or redeploying MkDocs.
    **Authentication → Settings → Authorized domains**, allow the Hosting
    domain. Add `localhost` if you will test locally.
 2. In **Authentication → Users**, copy the UID for your Google account. If
-   the account is not listed yet, deploy the Library once, sign in, and copy
-   the UID displayed by the page.
+   the account is not listed yet, deploy the Library once, sign in with the
+   Google button in the site header, then return to **Authentication → Users**
+   to copy the UID.
 3. Replace `REPLACE_WITH_FIREBASE_AUTH_UID` with that UID in both
    `my-docs/docs/javascripts/firebase-config.js` (`publisherUid`) and
    `my-docs/firestore.rules`.
@@ -34,7 +35,7 @@ or redeploying MkDocs.
    firebase deploy --only firestore:rules
    ```
 
-5. Build and deploy the Library shell once:
+5. Build and deploy the Library page once:
 
    ```bash
    uv run --no-sync mkdocs build --config-file my-docs/mkdocs.yml --strict
@@ -51,12 +52,13 @@ the editor UI; Firestore rules are what enforce write access.
 
 ## Publish documents
 
-Sign in to the Library, choose **New document**, fill in its title, section,
+Sign in with the Google button in the site header, open the Library, choose
+**Add document**, fill in its title, section,
 URL slug, and Markdown, or import an existing `.md` file, then publish.
 Sections group pages in the browser-side index. A published page is available
 immediately at a link such as `/library/#doc=getting-started`; it is rendered
-from Firestore in the browser. The Library's search covers Firestore documents;
-MkDocs' built-in search continues to cover the statically built pages.
+from Firestore in the browser. MkDocs' built-in search continues to cover the
+statically built pages.
 
 Publishing or editing a Library document writes directly to Firestore, so it
 does not require another MkDocs build or Hosting deployment.

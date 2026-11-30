@@ -1,39 +1,100 @@
 (() => {
   const root = document.querySelector("[data-doc-library]");
-  if (!root) return;
+  const isLibraryPage = Boolean(root);
+  if (isLibraryPage) document.body.classList.add("doc-library-route");
 
-  const status = root.querySelector("[data-library-status]");
-  const searchInput = root.querySelector("[data-library-search]");
-  const index = root.querySelector("[data-library-index]");
-  const welcome = root.querySelector("[data-library-welcome]");
-  const reader = root.querySelector("[data-library-reader]");
-  const documentSection = root.querySelector("[data-library-document-section]");
-  const documentTitle = root.querySelector("[data-library-document-title]");
-  const documentContent = root.querySelector("[data-library-document-content]");
-  const documentActions = root.querySelector("[data-library-document-actions]");
-  const browseTab = root.querySelector('[data-library-tab="browse"]');
-  const editorTab = root.querySelector('[data-library-tab="editor"]');
-  const browsePanel = root.querySelector('[data-library-panel="browse"]');
-  const editorPanel = root.querySelector('[data-library-panel="editor"]');
-  const signInButton = root.querySelector("[data-library-sign-in]");
-  const signOutButton = root.querySelector("[data-library-sign-out]");
-  const signedInAs = root.querySelector("[data-library-user]");
-  const publisherNotice = root.querySelector("[data-library-publisher-notice]");
-  const form = root.querySelector("[data-library-form]");
-  const formTitle = root.querySelector("[data-library-form-title]");
-  const titleInput = root.querySelector("#document-title");
-  const sectionInput = root.querySelector("#document-section");
-  const slugInput = root.querySelector("#document-slug");
-  const fileInput = root.querySelector("#document-file");
-  const markdownInput = root.querySelector("#document-markdown");
-  const saveButton = root.querySelector("[data-library-save]");
-  const cancelButton = root.querySelector("[data-library-cancel]");
-  const backButton = root.querySelector("[data-library-back]");
-  const editButton = root.querySelector("[data-library-edit]");
-  const deleteButton = root.querySelector("[data-library-delete]");
+  const headerLogo = document.querySelector(
+    '.md-header__button.md-logo[data-md-component="logo"]'
+  );
+  if (headerLogo) {
+    const homeUrl = new URL(headerLogo.getAttribute("href"), location.href);
+    const normalizePath = (path) =>
+      path.replace(/index\.html$/i, "").replace(/\/+$/, "");
+    const isHomePage =
+      normalizePath(location.pathname) === normalizePath(homeUrl.pathname);
+
+    if (isLibraryPage || isHomePage) {
+      const goesHome = isLibraryPage;
+      headerLogo.href = goesHome
+        ? homeUrl.href
+        : new URL("library/", homeUrl).href;
+      headerLogo.setAttribute(
+        "aria-label",
+        goesHome ? "Go to home" : "Open library"
+      );
+      headerLogo.title = goesHome ? "Go to home" : "Open library";
+      headerLogo.innerHTML = goesHome
+        ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>'
+        : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h13c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 18H6V4h13v16M8 6h9v2H8zm0 4h9v2H8zm0 4h6v2H8z"/></svg>';
+    }
+  }
+
+  const status = root?.querySelector("[data-library-status]");
+  const index = root?.querySelector("[data-library-index]");
+  const welcome = root?.querySelector("[data-library-welcome]");
+  const reader = root?.querySelector("[data-library-reader]");
+  const documentSection = root?.querySelector("[data-library-document-section]");
+  const documentTitle = root?.querySelector("[data-library-document-title]");
+  const documentContent = root?.querySelector("[data-library-document-content]");
+  const documentActions = root?.querySelector("[data-library-document-actions]");
+  const editorTab = root?.querySelector('[data-library-tab="editor"]');
+  const publisherControls = root?.querySelector(
+    "[data-library-publisher-controls]"
+  );
+  const browsePanel = root?.querySelector('[data-library-panel="browse"]');
+  const editorPanel = root?.querySelector('[data-library-panel="editor"]');
+  const accountToolbar = root?.querySelector(
+    "[data-library-account-toolbar]"
+  );
+  const accountToolbarHome = accountToolbar
+    ? document.createComment("publisher-actions")
+    : null;
+  accountToolbar?.before(accountToolbarHome);
+  const secondarySidebar = document.querySelector(
+    ".md-sidebar--secondary .md-sidebar__inner"
+  );
+  const desktopSidebar = window.matchMedia("(min-width: 76.25em)");
+  const signOutButton = root?.querySelector("[data-library-sign-out]");
+  const publisherNotice = root?.querySelector("[data-library-publisher-notice]");
+  const form = root?.querySelector("[data-library-form]");
+  const formTitle = root?.querySelector("[data-library-form-title]");
+  const titleInput = root?.querySelector("#document-title");
+  const sectionInput = root?.querySelector("#document-section");
+  const slugInput = root?.querySelector("#document-slug");
+  const fileInput = root?.querySelector("#document-file");
+  const markdownInput = root?.querySelector("#document-markdown");
+  const saveButton = root?.querySelector("[data-library-save]");
+  const cancelButton = root?.querySelector("[data-library-cancel]");
+  const backButton = root?.querySelector("[data-library-back]");
+  const editButton = root?.querySelector("[data-library-edit]");
+  const deleteButton = root?.querySelector("[data-library-delete]");
+
+  const headerSignInButton = document.createElement("button");
+  headerSignInButton.type = "button";
+  headerSignInButton.className =
+    "md-header__button md-icon doc-library__google-sign-in";
+  headerSignInButton.setAttribute("aria-label", "Sign in with Google");
+  headerSignInButton.title = "Sign in with Google";
+  headerSignInButton.disabled = true;
+  headerSignInButton.innerHTML = `
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="#4285F4" d="M21.6 12.23c0-.72-.06-1.42-.18-2.1H12v3.97h5.38a4.6 4.6 0 0 1-2 3.02v2.58h3.24c1.9-1.75 2.98-4.33 2.98-7.47Z"/>
+      <path fill="#34A853" d="M12 22c2.7 0 4.97-.9 6.62-2.3l-3.24-2.58c-.9.6-2.05.96-3.38.96-2.6 0-4.8-1.76-5.59-4.12H3.06v2.66A10 10 0 0 0 12 22Z"/>
+      <path fill="#FBBC05" d="M6.41 13.96a6 6 0 0 1 0-3.92V7.38H3.06a10 10 0 0 0 0 9.24l3.35-2.66Z"/>
+      <path fill="#EA4335" d="M12 5.92c1.47 0 2.79.5 3.83 1.5l2.87-2.88C16.97 2.98 14.7 2 12 2a10 10 0 0 0-8.94 5.38l3.35 2.66C7.2 7.68 9.4 5.92 12 5.92Z"/>
+    </svg>`;
+  const paletteToggle = document.querySelector(
+    '.md-header__option[data-md-component="palette"]'
+  );
+  if (paletteToggle) {
+    paletteToggle.insertAdjacentElement("afterend", headerSignInButton);
+  } else {
+    document.querySelector(".md-header__inner")?.append(headerSignInButton);
+  }
 
   const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   let documents = [];
+  let documentsLoaded = false;
   let currentUser = null;
   let isPublisher = false;
   let editingSlug = null;
@@ -43,8 +104,24 @@
   let markdown;
   let purifier;
 
+  function placeAccountToolbar() {
+    if (!accountToolbar || !accountToolbarHome) return;
+    if (secondarySidebar && desktopSidebar.matches) {
+      secondarySidebar.prepend(accountToolbar);
+      accountToolbar.classList.add("doc-library__account-toolbar--sidebar");
+    } else {
+      accountToolbarHome.after(accountToolbar);
+      accountToolbar.classList.remove("doc-library__account-toolbar--sidebar");
+    }
+  }
+
+  placeAccountToolbar();
+  desktopSidebar.addEventListener("change", placeAccountToolbar);
+
   function showStatus(message, isError = false) {
+    if (!status) return;
     status.textContent = message;
+    status.hidden = !message;
     status.dataset.error = String(isError);
   }
 
@@ -52,7 +129,6 @@
     const showEditor = panel === "editor" && isPublisher;
     browsePanel.hidden = showEditor;
     editorPanel.hidden = !showEditor;
-    browseTab.setAttribute("aria-pressed", String(!showEditor));
     editorTab.setAttribute("aria-pressed", String(showEditor));
   }
 
@@ -73,25 +149,15 @@
 
   function renderIndex() {
     index.replaceChildren();
-    const needle = searchInput.value.trim().toLocaleLowerCase();
-    const filtered = documents.filter((document) =>
-      [document.title, document.section, document.markdown]
-        .join("\n")
-        .toLocaleLowerCase()
-        .includes(needle)
-    );
-
-    if (filtered.length === 0) {
+    if (documents.length === 0) {
       const empty = document.createElement("li");
-      empty.textContent = documents.length
-        ? "No documents match this search."
-        : "No Firestore documents have been published yet.";
+      empty.textContent = "No Firestore documents have been published yet.";
       index.append(empty);
       return;
     }
 
     const groups = new Map();
-    for (const document of filtered) {
+    for (const document of documents) {
       const section = document.section || "General";
       if (!groups.has(section)) groups.set(section, []);
       groups.get(section).push(document);
@@ -120,15 +186,23 @@
   }
 
   function renderCurrentDocument() {
+    if (!documentsLoaded) return;
+
     const slug = currentSlug();
     const document = documents.find((page) => page.slug === slug);
     if (!document) {
       welcome.hidden = false;
       reader.hidden = true;
       if (slug) showStatus("That document was not found.", true);
+      else if (status?.textContent === "That document was not found.") {
+        showStatus("");
+      }
       return;
     }
 
+    if (status?.textContent === "That document was not found.") {
+      showStatus("");
+    }
     welcome.hidden = true;
     reader.hidden = false;
     documentSection.textContent = document.section;
@@ -158,6 +232,7 @@
           left.section.localeCompare(right.section) ||
           left.title.localeCompare(right.title)
       );
+    documentsLoaded = true;
     renderIndex();
     renderCurrentDocument();
   }
@@ -290,33 +365,63 @@
 
     try {
       const sdkVersion = "13.4.0";
-      const [appSdk, authSdk, firestoreSdk, markedSdk, purifierSdk] =
-        await Promise.all([
-          import(`https://www.gstatic.com/firebasejs/${sdkVersion}/firebase-app.js`),
-          import(`https://www.gstatic.com/firebasejs/${sdkVersion}/firebase-auth.js`),
-          import(`https://www.gstatic.com/firebasejs/${sdkVersion}/firebase-firestore.js`),
-          import("https://cdn.jsdelivr.net/npm/marked@18.3.0/lib/marked.esm.js"),
-          import("https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.es.mjs")
-        ]);
+      const [appSdk, authSdk] = await Promise.all([
+        import(`https://www.gstatic.com/firebasejs/${sdkVersion}/firebase-app.js`),
+        import(`https://www.gstatic.com/firebasejs/${sdkVersion}/firebase-auth.js`)
+      ]);
 
       const app = appSdk.initializeApp(config);
       const auth = authSdk.getAuth(app);
-      db = firestoreSdk.getFirestore(app);
-      firestore = firestoreSdk;
-      markdown = new markedSdk.Marked();
-      purifier = purifierSdk.default;
 
-      signInButton.addEventListener("click", async () => {
-        signInButton.disabled = true;
+      headerSignInButton.addEventListener("click", async () => {
+        headerSignInButton.disabled = true;
         try {
           await authSdk.signInWithPopup(auth, new authSdk.GoogleAuthProvider());
         } catch (error) {
           console.error("Google sign-in failed", error);
           showStatus(`Google sign-in failed: ${error.message}`, true);
         } finally {
-          signInButton.disabled = false;
+          headerSignInButton.disabled = false;
         }
       });
+
+      authSdk.onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        isPublisher = Boolean(
+          user &&
+            config.publisherUid &&
+            !config.publisherUid.startsWith("REPLACE_") &&
+            user.uid === config.publisherUid
+        );
+        headerSignInButton.hidden = Boolean(user);
+        if (accountToolbar) accountToolbar.hidden = !user;
+        if (signOutButton) signOutButton.hidden = !user;
+        if (publisherNotice) {
+          publisherNotice.hidden = !user || isPublisher;
+          if (user && !isPublisher) {
+            publisherNotice.textContent =
+              `This account is read-only. Publisher UID: ${user.uid}. ` +
+              "Add this UID to the Firebase config and Firestore rules to enable publishing.";
+          }
+        }
+        if (editorTab) editorTab.hidden = !isPublisher;
+        if (publisherControls) publisherControls.hidden = !isPublisher;
+        if (!isPublisher && root) showPanel("browse");
+        if (root && documentsLoaded) renderCurrentDocument();
+      });
+
+      headerSignInButton.disabled = false;
+      if (!root) return;
+
+      const [firestoreSdk, markedSdk, purifierSdk] = await Promise.all([
+        import(`https://www.gstatic.com/firebasejs/${sdkVersion}/firebase-firestore.js`),
+        import("https://cdn.jsdelivr.net/npm/marked@18.3.0/lib/marked.esm.js"),
+        import("https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.es.mjs")
+      ]);
+      db = firestoreSdk.getFirestore(app);
+      firestore = firestoreSdk;
+      markdown = new markedSdk.Marked();
+      purifier = purifierSdk.default;
 
       signOutButton.addEventListener("click", async () => {
         try {
@@ -327,8 +432,6 @@
         }
       });
 
-      searchInput.addEventListener("input", renderIndex);
-      browseTab.addEventListener("click", () => showPanel("browse"));
       editorTab.addEventListener("click", () => {
         if (editorPanel.hidden) openNewDocument();
         else showPanel("editor");
@@ -379,35 +482,7 @@
       });
       window.addEventListener("hashchange", renderCurrentDocument);
 
-      authSdk.onAuthStateChanged(auth, (user) => {
-        currentUser = user;
-        isPublisher = Boolean(
-          user &&
-            config.publisherUid &&
-            !config.publisherUid.startsWith("REPLACE_") &&
-            user.uid === config.publisherUid
-        );
-        signInButton.hidden = Boolean(user);
-        signOutButton.hidden = !user;
-        editorTab.hidden = !isPublisher;
-        signedInAs.textContent = user ? `Signed in as ${user.email}` : "";
-        publisherNotice.hidden = !user || isPublisher;
-        if (user && !isPublisher) {
-          publisherNotice.textContent =
-            `This account is read-only. Publisher UID: ${user.uid}. ` +
-            "Add this UID to the Firebase config and Firestore rules to enable publishing.";
-        }
-        if (!isPublisher) showPanel("browse");
-        renderCurrentDocument();
-      });
-
-      showStatus("Loading public documents…");
       await loadDocuments();
-      showStatus(
-        documents.length
-          ? `${documents.length} public document${documents.length === 1 ? "" : "s"} loaded.`
-          : "No public documents have been published yet."
-      );
     } catch (error) {
       console.error("Could not initialize the document library", error);
       showStatus(`Could not load Firestore documents: ${error.message}`, true);

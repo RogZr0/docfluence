@@ -1,26 +1,14 @@
-# Documentation Library
-
-Browse public Markdown documents stored in Firestore. Pages added here are
-available as soon as they are published; they do not require a MkDocs rebuild.
-
 <div class="doc-library" data-doc-library>
-  <p data-library-status role="status" aria-live="polite">Loading documents…</p>
-  <div class="doc-library__toolbar">
-    <button type="button" data-library-sign-in hidden>Sign in to publish</button>
-    <span data-library-user></span>
+  <p data-library-status role="status" aria-live="polite" hidden></p>
+  <div class="doc-library__toolbar doc-library__account-toolbar" data-library-account-toolbar hidden>
+    <div class="doc-library__publisher-controls" data-library-publisher-controls role="group" aria-label="Publisher actions" hidden>
+      <button type="button" data-library-tab="editor" aria-pressed="false" hidden>Add document</button>
+    </div>
     <button type="button" data-library-sign-out hidden>Sign out</button>
   </div>
   <p data-library-publisher-notice hidden></p>
 
-  <div class="doc-library__tabs" role="group" aria-label="Library sections">
-    <button type="button" data-library-tab="browse" aria-pressed="true">Browse documents</button>
-    <button type="button" data-library-tab="editor" aria-pressed="false" hidden>Add document</button>
-  </div>
-
   <section class="doc-library__panel" data-library-panel="browse">
-    <div class="doc-library__toolbar">
-      <input type="search" data-library-search aria-label="Search documents" placeholder="Search documents">
-    </div>
     <div class="doc-library__layout">
       <nav aria-label="Published documents">
         <h2>Browse by section</h2>
@@ -31,7 +19,9 @@ available as soon as they are published; they do not require a MkDocs rebuild.
         <p>Select a page from the section list to read it.</p>
       </section>
       <article class="doc-library__reader" data-library-reader hidden>
-        <button type="button" data-library-back>All documents</button>
+        <button type="button" class="doc-library__back-link" data-library-back>
+          All documents
+        </button>
         <p class="doc-library__section" data-library-document-section></p>
         <h2 data-library-document-title></h2>
         <div class="doc-library__content" data-library-document-content></div>
