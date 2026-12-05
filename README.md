@@ -49,9 +49,11 @@ for more details.
 ## Pull request analysis
 
 The PR analyser runs when a pull request is opened, updated, reopened, or marked
-ready for review. Its workflow summary reports changed-file counts, additions
-and deletions, and path-based review hints for documentation, dependencies,
-Firebase configuration and rules, workflow changes, and removed files.
+ready for review. It posts or updates a single comment on the pull request and
+adds the same report to the workflow summary. The report includes changed-file
+counts, additions and deletions, and path-based review hints for documentation,
+dependencies, Firebase configuration and rules, workflow changes, and removed
+files.
 
 The hints use file paths and GitHub change statistics; they are not an AI
 review or a semantic or security analysis.
