@@ -1,0 +1,97 @@
+name: PR analyser
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  analyse:
+    name: Analyse pull request
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summarise changes
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number,
+              per_page: 100,
+            });
+
+            const hints = new Set();
+            const rows = files.map((file) => {
+              const path = file.filename;
+              const pathLower = path.toLowerCase();
+              const fileHints = [];
+
+              if (pathLower.startsWith(".github/workflows/")) {
+                fileHints.push("Workflow or CI behavior changed");
+              }
+              if (/(^|\/)(pyproject\.toml|uv\.lock|requirements[^/]*\.txt)$/.test(pathLower)) {
+                fileHints.push("Python dependencies or runtime configuration changed");
+              }
+              if (pathLower.endsWith("firestore.rules")) {
+                fileHints.push("Firestore access rules changed");
+              }
+              if (/(^|\/)(firebase\.json|\.firebaserc)$/.test(pathLower)) {
+                fileHints.push("Firebase hosting or project configuration changed");
+              }
+              if (pathLower.startsWith("my-docs/docs/")) {
+                fileHints.push("Published documentation changed");
+              }
+              if (file.status === "removed") {
+                fileHints.push("A file was removed");
+              }
+
+              fileHints.forEach((hint) => hints.add(hint));
+              const safePath = path
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/`/g, "&#96;")
+                .replace(/\|/g, "&#124;")
+                .replace(/[\r\n]/g, " ");
+              return [
+                `<code>${safePath}</code>`,
+                file.status,
+                file.additions,
+                file.deletions,
+                fileHints.length ? fileHints.join(", ") : "No specific hint",
+              ];
+            });
+
+            const additions = files.reduce((total, file) => total + file.additions, 0);
+            const deletions = files.reduce((total, file) => total + file.deletions, 0);
+            const displayedRows = rows.slice(0, 50);
+            let report = [
+              "## PR analysis",
+              "",
+              `- **Changed files:** ${files.length}`,
+              `- **Additions:** ${additions}`,
+              `- **Deletions:** ${deletions}`,
+              "",
+              "### Review hints",
+              "",
+            ].join("\n");
+
+            report += hints.size
+              ? Array.from(hints, (hint) => `- ${hint}`).join("\n")
+              : "- No path-based hints matched; review the diff as usual.";
+
+            report += "\n\n### Changed files\n\n";
+            report += "| File | Status | Additions | Deletions | Hints |\n";
+            report += "| --- | --- | ---: | ---: | --- |\n";
+            report += displayedRows.map((row) => `| ${row.join(" | ")} |`).join("\n");
+
+            if (files.length > displayedRows.length) {
+              report += `\n\nShowing ${displayedRows.length} of ${files.length} changed files.`;
+            }
+
+            report += "\n\n_This report is based on changed paths and GitHub file statistics, not code-semantic or security analysis._\n";
+            await core.summary.addRaw(report).write();
